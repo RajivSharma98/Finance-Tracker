@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro - Enterprise Finance</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <!-- Login Page -->
+      <div id="loginPage" class="page active">
+        <div class="auth-container">
+          <div class="auth-card">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Login to FinTrack Pro</p>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input
+                  type="text"
+                  id="loginUsername"
+                  placeholder="Enter username"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  placeholder="Enter password"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="auth-switch">
+              Don't have an account?
+              <a href="#" id="switchToRegister">Register here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Page -->
+      <div id="registerPage" class="page">
+        <div class="auth-container">
+          <div class="auth-card">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join FinTrack Pro</p>
+            <form id="registerForm">
+              <div class="form-group">
+                <label for="regUsername">Choose a Username</label>
+                <input
+                  type="text"
+                  id="regUsername"
+                  placeholder="Enter username"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input
+                  type="password"
+                  id="regPassword"
+                  placeholder="Enter password"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p class="auth-switch">
+              Already have an account?
+              <a href="#" id="switchToLogin">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Page -->
+      <div id="dashboardPage" class="page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div class="logo">
+              <span class="logo-icon">📊</span>
+              <div>
+                <div class="logo-title">FinTrack Pro</div>
+                <div class="logo-subtitle">Enterprise Finance</div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard">
+              <span class="icon">📈</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="settings">
+              <span class="icon">⚙️</span>
+              <span>Settings</span>
+            </a>
+          </nav>
+
+          <button id="addTransactionBtn" class="btn-add-transaction">
+            <span>+ Add Transaction</span>
+          </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Top Bar -->
+          <div class="top-bar">
+            <div class="user-info">
+              <span id="userName" class="user-name">User</span>
+            </div>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+          </div>
+
+          <!-- Dashboard View -->
+          <div id="dashboardView" class="view-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+              <h1 class="page-title">Financial Overview</h1>
+              <p class="page-subtitle">Real-time tracking application</p>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-icon" style="background: #e3f2fd">🏦</div>
+                <div class="metric-content">
+                  <p class="metric-label">Current Balance</p>
+                  <p class="metric-value" id="balanceValue">$0.00</p>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon" style="background: #f0fdf4">📈</div>
+                <div class="metric-content">
+                  <p class="metric-label">Total Income</p>
+                  <p
+                    class="metric-value"
+                    id="incomeValue"
+                    style="color: #16a34a"
+                  >
+                    $0.00
+                  </p>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon" style="background: #fef2f2">📉</div>
+                <div class="metric-content">
+                  <p class="metric-label">Total Expense</p>
+                  <p
+                    class="metric-value"
+                    id="expenseValue"
+                    style="color: #dc2626"
+                  >
+                    $0.00
+                  </p>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon" style="background: #eff6ff">💳</div>
+                <div class="metric-content">
+                  <p class="metric-label">Total Transactions</p>
+                  <p class="metric-value" id="transactionCount">0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-container">
+              <div class="chart-card">
+                <h2 class="chart-title">Cash Flow Analysis</h2>
+                <canvas id="cashFlowChart"></canvas>
+              </div>
+
+              <div class="preferences-card">
+                <h2 class="chart-title">Preferences</h2>
+                <div class="preference-item">
+                  <label for="darkModeToggle">Dark Mode</label>
+                  <input type="checkbox" id="darkModeToggle" class="toggle" />
+                </div>
+                <button id="resetDataBtn" class="btn-reset">
+                  🗑️ Reset All Data
+                </button>
+              </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="transactions-section">
+              <h2 class="section-title">All Transactions</h2>
+              <div class="transaction-controls">
+                <div class="search-box">
+                  <span class="search-icon">🔍</span>
+                  <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search transactions..."
+                  />
+                </div>
+                <select id="filterType" class="filter-select">
+                  <option value="">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+              <div class="table-container">
+                <table class="transactions-table">
+                  <thead>
+                    <tr>
+                      <th>DATE</th>
+                      <th>DESCRIPTION</th>
+                      <th>CATEGORY</th>
+                      <th>AMOUNT</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody">
+                    <!-- Transactions will be added here -->
+                  </tbody>
+                </table>
+                <div id="noTransactionsMessage" class="no-transactions">
+                  <p>No transactions yet. Add one to get started!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings View -->
+          <div id="settingsView" class="view-content hidden">
+            <div class="settings-header">
+              <h1 class="page-title">Settings</h1>
+            </div>
+            <div class="settings-content">
+              <div class="setting-item">
+                <h3>Dark Mode</h3>
+                <input type="checkbox" id="settingsDarkMode" class="toggle" />
+              </div>
+              <div class="setting-item">
+                <h3>Reset All Data</h3>
+                <button id="settingsResetBtn" class="btn-danger">Reset</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Transaction Modal -->
+      <div id="transactionModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalTitle">Add Transaction</h2>
+            <button id="closeModalBtn" class="btn-close">✕</button>
+          </div>
+          <form id="transactionForm">
+            <div class="form-group">
+              <label>Type</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="type" value="income" checked />
+                  Income
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="type" value="expense" /> Expense
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="txDescription">Description</label>
+              <input
+                type="text"
+                id="txDescription"
+                placeholder="e.g., Salary"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="txAmount">Amount</label>
+              <input
+                type="number"
+                id="txAmount"
+                placeholder="0.00"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="txDate">Date</label>
+              <input type="date" id="txDate" required />
+            </div>
+            <div class="form-group">
+              <label for="txCategory">Category</label>
+              <select id="txCategory" required>
+                <option value="">Select Category</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="utilities">Utilities</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="modal-buttons">
+              <button type="submit" class="btn-primary">Add</button>
+              <button type="button" id="cancelModalBtn" class="btn-secondary">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
